@@ -1,0 +1,51 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-1
+      - name: Login to Amazon ECR
+        id: ecr-login
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Build and push Docker image
+        run: |
+          docker build -f api/Dockerfile -t ${{ steps.ecr-login.outputs.registry }}/tracro-api:${{ github.sha }} .
+          docker push ${{ steps.ecr-login.outputs.registry }}/tracro-api:${{ github.sha }}
+      - name: Fetch current ECS task definition
+        run: |
+          aws ecs describe-task-definition --task-definition tracro-api --query taskDefinition > task-def.json
+      - name: Render new ECS task definition
+        id: render-task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-def.json
+          container-name: tracro-api
+          image: ${{ steps.ecr-login.outputs.registry }}/tracro-api:${{ github.sha }}
+      - name: Deploy new ECS task definition
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render-task-def.outputs.task-definition }}
+          service: tracro-api
+          cluster: tracro-cluster
+          wait-for-service-stability: true

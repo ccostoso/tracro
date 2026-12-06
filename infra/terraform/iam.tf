@@ -60,6 +60,42 @@ resource "aws_iam_role_policy" "github_actions_ecr" {
   policy = data.aws_iam_policy_document.github_actions_ecr.json
 }
 
+data "aws_iam_policy_document" "github_actions_ecs_deploy" {
+  statement {
+    sid     = "ECSTaskDefinitions"
+    effect  = "Allow"
+    actions = ["ecs:RegisterTaskDefinition", "ecs:DescribeTaskDefinition"]
+    # These two actions don't support resource-level scoping, so "*" is required, not just convenient.
+    resources = ["*"]
+  }
+
+  statement {
+    sid       = "ECSServiceDeploy"
+    effect    = "Allow"
+    actions   = ["ecs:UpdateService", "ecs:DescribeServices"]
+    resources = [aws_ecs_service.tracro_api.id]
+  }
+
+  statement {
+    sid       = "PassExecutionRole"
+    effect    = "Allow"
+    actions   = ["iam:PassRole"]
+    resources = [aws_iam_role.ecs_task_execution.arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "iam:PassedToService"
+      values   = ["ecs-tasks.amazonaws.com"]
+    }
+  }
+}
+
+resource "aws_iam_role_policy" "github_actions_ecs_deploy" {
+  name   = "tracro-github-actions-ecs-deploy"
+  role   = aws_iam_role.github_actions.id
+  policy = data.aws_iam_policy_document.github_actions_ecs_deploy.json
+}
+
 output "github_actions_role_arn" {
   value = aws_iam_role.github_actions.arn
 }
