@@ -24,3 +24,23 @@ jobs:
       - run: pnpm --filter api test
       - run: pnpm --filter api build
     timeout-minutes: 10
+  terraform:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: ../../infra/terraform
+    steps:
+      - uses: actions/checkout@v6
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+      - name: Terraform Init
+        run: terraform init -backend=false -lockfile=readonly
+      - name: Terraform Validate
+        run: terraform validate
+    timeout-minutes: 10
