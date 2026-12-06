@@ -21,7 +21,7 @@ data "aws_iam_policy_document" "github_actions_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:ccostoso/tracro:ref:refs/heads/main"]
+      values   = ["repo:ccostoso@53443819/tracro@1462158983:ref:refs/heads/main"]
     }
   }
 }
