@@ -9,6 +9,7 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
     steps:
@@ -20,7 +21,32 @@ jobs:
           runtime: node@26
           cache: true
 
-      - run: pnpm --filter api typecheck
-      - run: pnpm --filter api test
-      - run: pnpm --filter api build
+      - name: Typecheck
+        run: pnpm --filter api typecheck
+      - name: Test
+        run: pnpm --filter api test
+      - name: Build
+        run: pnpm --filter api build
+
+  terraform:
+    runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: infra/terraform
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: 1.17.3
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+      - name: Terraform Init
+        run: terraform init -backend=false -lockfile=readonly
+      - name: Terraform Validate
+        run: terraform validate
