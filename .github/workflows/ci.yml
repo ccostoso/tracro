@@ -21,6 +21,8 @@ jobs:
           runtime: node@26
           cache: true
 
+      - name: Generate Prisma Client
+        run: pnpm --filter api exec prisma generate
       - name: Typecheck
         run: pnpm --filter api typecheck
       - name: Test

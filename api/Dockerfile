@@ -14,6 +14,9 @@ RUN pnpm install --frozen-lockfile
 # Copy the rest of the api/ code
 COPY api/ api/
 
+# Generate Prisma Client (not committed to git).
+RUN pnpm --filter api exec prisma generate
+
 # Build the application
 RUN pnpm --filter api build
 

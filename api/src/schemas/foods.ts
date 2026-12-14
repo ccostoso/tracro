@@ -19,7 +19,6 @@ const FoodSchema = registry.register(
         protein: z.number().min(0).openapi({ description: 'Protein per 100 g' }),
         fat: z.number().min(0).openapi({ description: 'Fat per 100 g' }),
         carbs: z.number().min(0).openapi({ description: 'Carbs per 100 g' }),
-        fiber: z.number().min(0).openapi({ description: 'Fiber per 100 g' })
     })
 );
 

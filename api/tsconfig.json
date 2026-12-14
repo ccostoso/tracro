@@ -1,16 +1,13 @@
 {
+    "extends": "./tsconfig.build.json",
     "compilerOptions": {
-        "target": "ES2022",
-        "module": "NodeNext",
-        "moduleResolution": "NodeNext",
-        "strict": true,
-        "esModuleInterop": true,
-        "skipLibCheck": true,
-        "types": ["node"],
-        "rootDir": "src",
-        "outDir": "dist"
+        "rootDir": ".",
+        "noEmit": true
     },
     "include": [
-        "src"
+        "src",
+        "test",
+        "prisma.config.ts",
+        "vitest.config.ts"
     ]
 }
