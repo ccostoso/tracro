@@ -1,0 +1,43 @@
+generator client {
+    provider = "prisma-client"
+    output   = "../src/generated/prisma"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model Food {
+    id          Int           @id @default(autoincrement())
+    fdcId       Int           @unique @map("fdc_id")
+    description String
+    dataType    FoodDataType  @map("data_type")
+    brand       String?
+    protein     Decimal       @db.Decimal(7, 2)
+    carbs       Decimal       @db.Decimal(7, 2)
+    fat         Decimal       @db.Decimal(7, 2)
+    portions    FoodPortion[]
+    createdAt   DateTime      @default(now()) @map("created_at")
+    updatedAt   DateTime      @default(now()) @updatedAt @map("updated_at")
+
+    @@map("food")
+}
+
+model FoodPortion {
+    id         Int     @id @default(autoincrement())
+    foodId     Int     @map("food_id")
+    label      String
+    gramWeight Decimal @map("gram_weight") @db.Decimal(7, 2)
+    food       Food    @relation(fields: [foodId], references: [id], onDelete: Cascade)
+
+    @@index([foodId])
+    @@map("food_portion")
+}
+
+enum FoodDataType {
+    FOUNDATION
+    SR_LEGACY
+    BRANDED
+
+    @@map("food_data_type")
+}

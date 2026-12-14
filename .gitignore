@@ -4,3 +4,8 @@ dist/
 *.log
 .terraform/
 *.tfstate*
+api/src/generated/
+api/.agents/
+api/.claude/skills/
+api/.windsurf/
+api/skills-lock.json

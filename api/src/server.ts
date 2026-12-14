@@ -1,6 +1,7 @@
 import createApp from './app.js';
 import { config } from './config.js';
 import { logger } from './logger.js';
+import { prisma } from './db.js';
 
 const app = createApp();
 
@@ -18,13 +19,19 @@ const shutdown = (signal: string) => {
     }, 10_000);
     timer.unref();
 
-    server.close((err) => {
+    server.close(async (err) => {
         if (err) {
             logger.error({ err }, 'Error while closing server');
             process.exit(1);
         }
         logger.info('Server closed');
-        process.exit(0);
+        try {
+            await prisma.$disconnect();
+            process.exit(0);
+        } catch (err) {
+            logger.error({ err }, 'Error while disconnecting Prisma');
+            process.exit(1);
+        }
     });
 };
 
