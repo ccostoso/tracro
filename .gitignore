@@ -9,3 +9,5 @@ api/.agents/
 api/.claude/skills/
 api/.windsurf/
 api/skills-lock.json
+api/data/
+.DS_Store
