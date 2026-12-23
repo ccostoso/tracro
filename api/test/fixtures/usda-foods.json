@@ -1,0 +1,206 @@
+{
+    "hummus": {
+        "fdcId": 321358,
+        "description": "Hummus, commercial",
+        "dataType": "Foundation",
+        "foodNutrients": [
+            {
+                "nutrient": {
+                    "id": 1003
+                },
+                "amount": 7.35
+            },
+            {
+                "nutrient": {
+                    "id": 1004
+                },
+                "amount": 17.1
+            },
+            {
+                "nutrient": {
+                    "id": 1005
+                },
+                "amount": 14.9
+            }
+        ],
+        "foodPortions": [
+            {
+                "amount": 2.0,
+                "gramWeight": 33.9,
+                "modifier": "",
+                "measureUnit": {
+                    "name": "tablespoon"
+                }
+            },
+            {
+                "amount": 1.0,
+                "gramWeight": 30.0,
+                "measureUnit": {
+                    "name": "RACC"
+                }
+            }
+        ]
+    },
+    "greenBeansDrained": {
+        "fdcId": 321611,
+        "description": "Beans, snap, green, canned, regular pack, drained solids",
+        "dataType": "Foundation",
+        "foodNutrients": [
+            {
+                "nutrient": {
+                    "id": 1004
+                },
+                "amount": 0.39
+            },
+            {
+                "nutrient": {
+                    "id": 1005
+                },
+                "amount": 4.11
+            },
+            {
+                "nutrient": {
+                    "id": 1003
+                },
+                "amount": 1.04
+            }
+        ],
+        "foodPortions": [
+            {
+                "amount": 1.0,
+                "gramWeight": 129.0,
+                "modifier": "drained",
+                "measureUnit": {
+                    "name": "cup"
+                }
+            },
+            {
+                "amount": 1.0,
+                "gramWeight": 130.0,
+                "measureUnit": {
+                    "name": "RACC"
+                }
+            }
+        ]
+    },
+    "chickenDrumstickRaw": {
+        "fdcId": 2727566,
+        "description": "Chicken, drumstick, meat and skin, raw",
+        "dataType": "Foundation",
+        "foodNutrients": [
+            {
+                "nutrient": {
+                    "id": 1004
+                },
+                "amount": 5.94
+            },
+            {
+                "nutrient": {
+                    "id": 1003
+                },
+                "amount": 18.4
+            },
+            {
+                "nutrient": {
+                    "id": 1005
+                },
+                "amount": -0.475
+            }
+        ],
+        "foodPortions": [
+            {
+                "amount": 1.0,
+                "gramWeight": 114.0,
+                "measureUnit": {
+                    "name": "RACC"
+                }
+            }
+        ]
+    },
+    "biscuit": {
+        "fdcId": 167512,
+        "description": "Pillsbury Golden Layer Buttermilk Biscuits, Artificial Flavor, refrigerated dough",
+        "dataType": "SR Legacy",
+        "foodNutrients": [
+            {
+                "nutrient": {
+                    "id": 1003
+                },
+                "amount": 5.88
+            },
+            {
+                "nutrient": {
+                    "id": 1004
+                },
+                "amount": 13.2
+            },
+            {
+                "nutrient": {
+                    "id": 1005
+                },
+                "amount": 41.2
+            }
+        ],
+        "foodPortions": [
+            {
+                "amount": 1.0,
+                "gramWeight": 34.0,
+                "modifier": "serving",
+                "measureUnit": {
+                    "name": "undetermined"
+                }
+            }
+        ]
+    },
+    "rennin": {
+        "fdcId": 168789,
+        "description": "Rennin, chocolate, dry mix, prepared with 2% milk",
+        "dataType": "SR Legacy",
+        "foodNutrients": [
+            {
+                "nutrient": {
+                    "id": 1004
+                },
+                "amount": 2.06
+            },
+            {
+                "nutrient": {
+                    "id": 1005
+                },
+                "amount": 13.5
+            },
+            {
+                "nutrient": {
+                    "id": 1003
+                },
+                "amount": 3.24
+            }
+        ],
+        "foodPortions": [
+            {
+                "amount": 0.0,
+                "gramWeight": 142.0,
+                "modifier": "cup",
+                "measureUnit": {
+                    "name": "undetermined"
+                }
+            }
+        ]
+    },
+    "missingMacros": {
+        "fdcId": 746775,
+        "description": "Salt, table, iodized",
+        "dataType": "Foundation",
+        "foodNutrients": [],
+        "foodPortions": [
+            {
+                "amount": 1.0,
+                "gramWeight": 6.1,
+                "modifier": "",
+                "measureUnit": {
+                    "name": "teaspoon"
+                }
+            }
+        ]
+    }
+}
